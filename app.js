@@ -1,0 +1,188 @@
+const WHATSAPP_NUMBER = "919704225107";
+
+const products = [
+  {
+    slug: "peanut-butter-sandwich",
+    name: "Peanut Butter Sandwich",
+    category: "Sandwiches",
+    categoryKey: "sandwiches",
+    price: 35,
+    image: "/assets/peanut-butter-sandwich.jpg",
+    cardImage: "/assets/peanut-butter-card.png",
+    description: "Whole wheat bread, creamy peanut butter, banana and seeds.",
+    ingredients: "Whole wheat bread, peanut butter, banana, dry fruits and seeds.",
+    calories: 320,
+    protein: "12g",
+    fibre: "6g",
+    note: "A feel-good classic with creamy peanut butter, fresh banana and a little crunch in every bite."
+  },
+  {
+    slug: "overnight-oats",
+    name: "Overnight Oats",
+    category: "Overnight Oats",
+    categoryKey: "overnight",
+    price: 49,
+    image: "/assets/overnight-oats.jpg",
+    cardImage: "/assets/overnight-oats-card.png",
+    description: "Oats, milk, apple, banana, dry fruits and honey.",
+    ingredients: "Overnight soaked oats, milk, banana, peanut butter, dry fruits, seeds.",
+    calories: 285,
+    protein: "10g",
+    fibre: "8g",
+    note: "Slow-soaked oats topped with fruit and a touch of honey for a fresh start to your day."
+  },
+  {
+    slug: "chocolate-oats",
+    name: "Chocolate Oats",
+    category: "Chocolate Specials",
+    categoryKey: "chocolate",
+    price: 59,
+    image: "/assets/chocolate-oats.jpg",
+    cardImage: "/assets/chocolate-oats-card.png",
+    description: "Chocolate oats, milk, banana and a sprinkle of chocolate.",
+    ingredients: "Chocolate oats, milk, banana, apple, honey, peanut butter, dry fruits, seeds.",
+    calories: 340,
+    protein: "11g",
+    fibre: "7g",
+    note: "Rich cocoa meets wholesome oats for a chocolatey little treat that still feels good."
+  },
+  {
+    slug: "high-protein-oats",
+    name: "High Protein Oats",
+    category: "High Protein",
+    categoryKey: "protein",
+    price: 99,
+    image: "/assets/high-protein-oats.png",
+    description: "Oats, milk, whey protein, banana and nuts.",
+    ingredients: "Oats, milk, banana, peanut butter, dry fruits, seeds, whey protein.",
+    calories: 390,
+    protein: "24g",
+    fibre: "9g",
+    note: "A satisfying bowl packed with oats, fruit and protein to keep you going for longer."
+  }
+];
+
+const waLink = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const money = (price) => `₹${price}`;
+const icon = (name) => {
+  const paths = {
+    quality: `<path d="M12 3 4.5 6v5.2c0 4.8 3.2 8.8 7.5 10.8 4.3-2 7.5-6 7.5-10.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>`,
+    heart: `<path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.5Z"/>`,
+    bolt: `<path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>`,
+    protein: `<path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10"/>`,
+    check: `<path d="m5 12 4 4L19 6"/>`,
+    pin: `<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>`,
+    phone: `<path d="M7 3h3l2 5-2 1.5a14 14 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2A16 16 0 0 1 5 5c0-1.1.9-2 2-2Z"/>`,
+    mail: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>`
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.check}</svg>`;
+};
+
+function header(active) {
+  const nav = [
+    ["Home", "/", "home"],
+    ["Menu", "/menu", "menu"],
+    ["About", "/about", "about"],
+    ["Why Nutri Bite", "/about#why-us", "why"],
+    ["Contact", "/contact", "contact"]
+  ];
+  return `<header class="site-header"><div class="header-inner">
+    <a class="brand" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">${nav.map(([label, href, key]) => `<a class="${active === key ? "active" : ""}" href="${href}">${label}</a>`).join("")}</nav>
+    <a class="button button-dark header-order" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer">Order Now</a>
+  </div></header>`;
+}
+
+function footer() {
+  return `<footer class="site-footer"><div class="footer-main">
+    <div class="footer-brand"><a class="brand brand-light" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a><p>Eat Healthy. Stay Healthy.</p></div>
+    <div class="footer-links"><h3>Quick Links</h3><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+    <div class="footer-links"><h3>Our Menu</h3><a href="/menu">Sandwiches</a><a href="/menu">Overnight Oats</a><a href="/menu">Chocolate Specials</a><a href="/menu">High Protein</a></div>
+    <div class="footer-contact"><h3>Contact Us</h3><a href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="social-links" aria-label="Social media"><a class="instagram-profile" href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram @_nutri_bite_121" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span><span class="instagram-handle">@_nutri_bite_121</span></a><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></div></div>
+  </div><div class="footer-bottom"><span>© 2025 Nutri Bite. All rights reserved.</span><span>Good Food. Good Mood.</span></div></footer>`;
+}
+
+function productCard(product, compact = false) {
+  return `<article class="product-card ${compact ? "compact" : ""}">
+    <a class="product-image-link" href="/product/${product.slug}" aria-label="View ${product.name}"><img src="${product.cardImage || product.image}" alt="${product.name}" loading="lazy"/><span class="image-arrow" aria-hidden="true">↗</span></a>
+    <div class="product-card-body"><p class="eyebrow">${product.category}</p><h3><a href="/product/${product.slug}">${product.name}</a></h3><p class="product-card-description">${product.description}</p><div class="product-card-bottom"><strong>${money(product.price)}</strong><a class="button button-small button-green" href="${waLink(`Hi Nutri Bite! I'd like to order ${product.name} for ${money(product.price)}.`)}" target="_blank" rel="noreferrer">Order Now <span aria-hidden="true">→</span></a></div><a class="details-link" href="/product/${product.slug}">View details</a></div>
+  </article>`;
+}
+
+function homePage() {
+  return `<main>
+    <section class="hero"><div class="hero-copy"><span class="eyebrow hero-eyebrow"><span></span> SIMPLE FOOD, FEEL-GOOD DAYS</span><h1>Healthy Bites,<br/>Happier You!</h1><p class="hero-script">Eat Healthy. Stay Healthy.</p><p class="hero-description">Delicious, nutritious and wholesome<br class="desktop-only"/> food for your everyday life.</p><div class="hero-actions"><a class="button button-green" href="/menu">Explore Menu <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer">Order Now</a></div><span class="hero-spark" aria-hidden="true">✳</span></div><div class="hero-visual"><div class="hero-image-wrap"><img src="/assets/berry-oats-hero.jpg" alt="Fresh overnight oats topped with berries"/><span class="hero-image-tag"><span>✦</span> Wholesome by nature</span></div><span class="hero-doodle doodle-one" aria-hidden="true">⌁</span><span class="hero-doodle doodle-two" aria-hidden="true">✳</span></div></section>
+    <section class="section best-sellers"><div class="section-heading"><div><p class="eyebrow">GOOD FOOD, MADE FOR YOU</p><h2>Our Best Sellers</h2></div><a class="text-link" href="/menu">See the full menu <span aria-hidden="true">→</span></a></div><div class="seller-grid">${products.map((product) => productCard(product, true)).join("")}</div></section>
+    <section class="brand-promise" id="why-us"><div class="why-inner"><div class="why-title"><p class="eyebrow eyebrow-light">A LITTLE GOODNESS IN EVERY BITE</p><h2>Why Nutri Bite?</h2><p>Everyday food, made with a little more care.</p></div><div class="why-features"><div class="why-feature"><span class="feature-icon">${icon("quality")}</span><span>Quality<br/>Ingredients</span></div><div class="why-feature"><span class="feature-icon">${icon("heart")}</span><span>Fibre-Rich<br/>Options</span></div><div class="why-feature"><span class="feature-icon">${icon("bolt")}</span><span>Convenient<br/>Meals</span></div><div class="why-feature"><span class="feature-icon">${icon("protein")}</span><span>Protein<br/>Options</span></div></div></div><div class="fuel-banner"><div><p class="eyebrow">GOOD FOOD. GREAT TASTE. BETTER YOU.</p><h2>Fuel Your Day with Nutri Bite!</h2><p>Feel-good favourites, made fresh for your everyday.</p><a class="button button-green button-small" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer">Order Now <span aria-hidden="true">→</span></a></div></div></section>
+  </main>`;
+}
+
+const categories = [["All", "all"], ["Sandwiches", "sandwiches"], ["Overnight Oats", "overnight"], ["Chocolate Specials", "chocolate"], ["High Protein", "protein"]];
+function menuPage() {
+  return `<main><section class="menu-hero"><div class="menu-hero-copy"><p class="eyebrow">A GOOD MORNING STARTS HERE</p><h1>Our Menu</h1><p>Explore our delicious and nutritious<br class="desktop-only"/> range of healthy food options.</p></div><div class="menu-hero-photo"><img src="/assets/berry-oats-hero.jpg" alt="A fresh bowl of berry oats"/><span class="photo-stamp">Fresh<br/>every day</span></div></section>
+  <section class="section menu-section"><div class="category-tabs" role="group" aria-label="Filter menu by category">${categories.map(([label, key], index) => `<button class="category-tab ${index === 0 ? "selected" : ""}" data-category="${key}" aria-pressed="${index === 0}">${label}</button>`).join("")}</div><div class="menu-grid">${products.map((product) => `<article class="menu-product" data-category="${product.categoryKey}"><a class="menu-product-photo" href="/product/${product.slug}"><img src="${product.cardImage || product.image}" alt="${product.name}" loading="lazy"/></a><div class="menu-product-info"><p class="eyebrow">${product.category}</p><h2><a href="/product/${product.slug}">${product.name}</a></h2><p>${product.description}</p><div class="menu-product-order"><strong>${money(product.price)}</strong><a class="button button-small button-green" href="${waLink(`Hi Nutri Bite! I'd like to order ${product.name} for ${money(product.price)}.`)}" target="_blank" rel="noreferrer">Order Now <span aria-hidden="true">→</span></a></div></div></article>`).join("")}</div><p class="menu-note">Made with good ingredients, ready to make your day.</p></section></main>`;
+}
+
+function productPage(product) {
+  const orderUrl = waLink(`Hi Nutri Bite! I'd like to order ${product.name} (${money(product.price)}).`);
+  return `<main><div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="/menu">Menu</a><span>›</span><span>${product.name}</span></div><section class="product-detail"><div class="detail-image"><img src="${product.image}" alt="${product.name}"/><span class="detail-image-caption">Made fresh, with care</span></div><div class="detail-info"><p class="eyebrow">NUTRI BITE FAVOURITE</p><h1>${product.name}</h1><p class="detail-price">${money(product.price)}</p><p class="detail-description">${product.description} ${product.note}</p><div class="ingredients"><h2>Ingredients:</h2><p>${product.ingredients}</p></div><div class="nutrition"><h2>Nutritional Info <span>(Approx.)</span></h2><div class="nutrition-values"><div><strong>Calories</strong><b>${product.calories}</b></div><div><strong>Protein</strong><b>${product.protein}</b></div><div><strong>Fibre</strong><b>${product.fibre}</b></div></div></div><div class="detail-order-row"><span>Quantity:</span><div class="quantity-control"><button class="quantity-down" aria-label="Decrease quantity">−</button><output class="quantity-value" aria-live="polite">1</output><button class="quantity-up" aria-label="Increase quantity">+</button></div></div><a class="button button-whatsapp" href="${orderUrl}" data-order-link target="_blank" rel="noreferrer"><span class="whatsapp-mark" aria-hidden="true">◉</span> Order on WhatsApp <span aria-hidden="true">→</span></a></div></section><section class="product-perks"><div><p class="eyebrow">THE FEEL-GOOD CHOICE</p><h2>Why You’ll Love It?</h2><ul>${["High in Protein", "Rich in Fibre", "Keeps You Energized", "Perfect for Any Time"].map((text) => `<li><span class="check-icon">${icon("check")}</span>${text}</li>`).join("")}</ul></div><div class="perk-note"><span aria-hidden="true">✳</span><p>A wholesome little pick-me-up, made with the good stuff.</p></div></section></main>`;
+}
+
+function aboutPage() {
+  return `<main><section class="page-banner about-banner"><div><p class="eyebrow">GOOD FOOD. GOOD MOOD.</p><h1>About Nutri Bite</h1><p>Simple, wholesome food for brighter everyday living.</p></div><div class="about-botanical" aria-hidden="true"><span>❧</span><span>✳</span><span>❧</span></div></section><section class="about-story section"><div class="ingredient-art"><div class="ingredient-circle"><span class="ingredient-bowl">◒</span><span class="ingredient-fruit fruit-one">●</span><span class="ingredient-fruit fruit-two">●</span><span class="ingredient-leaf">❧</span></div><span class="art-caption">Simple ingredients.<br/>Thoughtfully put together.</span></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good Food.<br/><em>Good Mood.</em></h2><p>Nutri Bite is more than just food — it’s a commitment to healthy living. We create delicious, nutritious meals using natural ingredients, so you can enjoy good food and feel great every day.</p><p>From wholesome oats to satisfying sandwiches, every bite is made to bring a little more goodness into your daily routine.</p><div class="mission-vision"><div><span class="round-check">${icon("check")}</span><h3>Our Mission</h3><p>To make healthy food accessible, delicious and enjoyable for everyone.</p></div><div><span class="round-check">${icon("heart")}</span><h3>Our Vision</h3><p>A healthier, happier and stronger community, one bite at a time.</p></div></div></div></section><section class="about-values" id="why-us"><div class="section values-inner"><div><p class="eyebrow eyebrow-light">OUR FOOD PROMISE</p><h2>Feel good about every bite.</h2></div><p>Fresh flavours, familiar ingredients and balanced options—made for real everyday life.</p><div class="value-pills"><span>Quality ingredients</span><span>Thoughtful portions</span><span>Everyday nourishment</span></div></div></section><section class="fuel-banner"><div><p class="eyebrow">YOUR NEXT GOOD BITE IS WAITING</p><h2>Eat Healthy. Stay Happy.</h2><a class="button button-green button-small" href="/menu">Explore the Menu <span aria-hidden="true">→</span></a></div></section></main>`;
+}
+
+function contactPage() {
+  return `<main><section class="page-banner contact-banner"><div><p class="eyebrow">WE’RE HERE TO HELP</p><h1>Contact Us</h1><p>We’d love to hear from you!</p></div><div class="contact-banner-art" aria-hidden="true"><span>✳</span><span>❧</span><span>✦</span></div></section><section class="contact-section section"><div class="contact-details"><p class="eyebrow">SAY HELLO</p><h2>Get in Touch</h2><a class="contact-line" href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a class="contact-line" href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="contact-line">${icon("pin")}<span>Warangal, Telangana</span></div><div class="follow-us"><h3>Follow Us</h3><div class="social-links social-color"><a href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram" target="_blank" rel="noreferrer">◎</a><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></div></div></div><div class="contact-card"><span class="contact-card-spark" aria-hidden="true">✳</span><p class="eyebrow">QUICK & EASY ORDERING</p><h2>Order on WhatsApp</h2><p>Tell us what you’re craving.<br/>We’ll take it from there.</p><a class="button button-whatsapp" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span class="whatsapp-mark" aria-hidden="true">◉</span> Chat Now <span aria-hidden="true">→</span></a><span class="contact-card-hours">Fresh bites, happy days.</span></div></section></main>`;
+}
+
+const pathname = window.location.pathname.replace(/\/$/, "") || "/";
+let page = "home";
+let content = homePage();
+let active = "home";
+if (pathname === "/menu") { page = "menu"; active = "menu"; content = menuPage(); }
+else if (pathname === "/about") { page = "about"; active = "about"; content = aboutPage(); }
+else if (pathname === "/contact") { page = "contact"; active = "contact"; content = contactPage(); }
+else if (pathname.startsWith("/product/")) {
+  const product = products.find((item) => item.slug === pathname.split("/").pop());
+  if (product) { page = "product"; content = productPage(product); }
+  else { page = "not-found"; content = `<main class="not-found"><p class="eyebrow">OOPS, A LITTLE DETOUR</p><h1>That bite isn’t on our menu.</h1><a class="button button-green" href="/menu">Back to Menu <span aria-hidden="true">→</span></a></main>`; }
+}
+
+document.getElementById("app").innerHTML = `${header(active)}${content}${footer()}`;
+document.body.dataset.page = page;
+
+document.querySelector(".menu-toggle")?.addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!expanded));
+  document.querySelector(".main-nav")?.classList.toggle("is-open", !expanded);
+});
+
+document.querySelectorAll(".category-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const key = tab.dataset.category;
+    document.querySelectorAll(".category-tab").forEach((other) => {
+      const selected = other === tab;
+      other.classList.toggle("selected", selected);
+      other.setAttribute("aria-pressed", String(selected));
+    });
+    document.querySelectorAll(".menu-product").forEach((card) => {
+      card.hidden = key !== "all" && card.dataset.category !== key;
+    });
+  });
+});
+
+const quantityOutput = document.querySelector(".quantity-value");
+if (quantityOutput) {
+  let quantity = 1;
+  const updateQuantity = () => {
+    quantityOutput.textContent = String(quantity);
+    const product = products.find((item) => pathname.endsWith(item.slug));
+    const link = document.querySelector("[data-order-link]");
+    if (product && link) link.href = waLink(`Hi Nutri Bite! I'd like to order ${quantity} x ${product.name} (${money(product.price)} each).`);
+  };
+  document.querySelector(".quantity-down")?.addEventListener("click", () => { quantity = Math.max(1, quantity - 1); updateQuantity(); });
+  document.querySelector(".quantity-up")?.addEventListener("click", () => { quantity = Math.min(99, quantity + 1); updateQuantity(); });
+}
