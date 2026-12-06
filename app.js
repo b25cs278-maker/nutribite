@@ -90,7 +90,6 @@ function header(active) {
     ["Home", "/", "home"],
     ["Menu", "/menu", "menu"],
     ["About", "/about", "about"],
-    ["Why Nutri Bite", "/about#why-us", "why"],
     ["Contact", "/contact", "contact"]
   ];
   return `<header class="site-header"><div class="header-inner">
