@@ -134,7 +134,25 @@ function aboutPage() {
 }
 
 function contactPage() {
-  return `<main><section class="page-banner contact-banner"><div><p class="eyebrow">WE’RE HERE TO HELP</p><h1>Contact Us</h1><p>We’d love to hear from you!</p></div></section><section class="contact-section section"><div class="contact-method-grid"><a class="contact-method-card" href="tel:+919704225107"><span class="contact-method-icon">${icon("phone")}</span><span class="contact-method-copy"><strong>Call now</strong><span>+91 97042 25107</span></span></a><a class="contact-method-card" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span class="contact-method-icon">◉</span><span class="contact-method-copy"><strong>WhatsApp</strong><span>Chat with our team</span></span></a><a class="contact-method-card" href="mailto:nutribite121@gmail.com"><span class="contact-method-icon">${icon("mail")}</span><span class="contact-method-copy"><strong>Email</strong><span>nutribite121@gmail.com</span></span></a><div class="contact-method-card"><span class="contact-method-icon">${icon("pin")}</span><span class="contact-method-copy"><strong>Location</strong><span>Warangal, Telangana</span></span></div><div class="contact-method-card contact-method-social"><span class="contact-method-icon">◎</span><span class="contact-method-copy"><strong><a href="https://www.instagram.com/_nutri_bite_121/" target="_blank" rel="noreferrer">Instagram</a></strong><span>Follow @_nutri_bite_121</span></span><span class="contact-social-links"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></span></div></div></section></main>`;
+  return `<main>
+    <section class="page-banner contact-banner"><div><p class="eyebrow">WE’RE HERE TO HELP</p><h1>Contact Us</h1><p>We’d love to hear from you!</p></div></section>
+    <section class="contact-section section">
+      <div class="contact-method-grid">
+        <a class="contact-method-card" href="tel:+919704225107"><span class="contact-method-icon">${icon("phone")}</span><span class="contact-method-copy"><strong>Call now</strong><span>+91 97042 25107</span></span></a>
+        <a class="contact-method-card" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span class="contact-method-icon">◉</span><span class="contact-method-copy"><strong>WhatsApp</strong><span>Chat with our team</span></span></a>
+        <a class="contact-method-card" href="mailto:nutribite121@gmail.com"><span class="contact-method-icon">${icon("mail")}</span><span class="contact-method-copy"><strong>Email</strong><span>nutribite121@gmail.com</span></span></a>
+        <div class="contact-method-card"><span class="contact-method-icon">${icon("pin")}</span><span class="contact-method-copy"><strong>Location</strong><span>Warangal, Telangana</span></span></div>
+        <div class="contact-method-card contact-method-social"><span class="contact-method-icon">◎</span><span class="contact-method-copy"><strong><a href="https://www.instagram.com/_nutri_bite_121/" target="_blank" rel="noreferrer">Instagram</a></strong><span>Follow @_nutri_bite_121</span></span><span class="contact-social-links"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></span></div>
+      </div>
+      <aside class="review-card" aria-labelledby="review-card-title">
+        <p class="review-stars" aria-hidden="true">★★★★★</p>
+        <h2 id="review-card-title">Share your experience</h2>
+        <p class="review-card-copy">Your feedback helps families discover thoughtfully made snacks and helps our team keep improving every batch.</p>
+        <p class="review-link-placeholder">Google review link and QR code will appear here once provided.</p>
+        <button class="review-google-button" type="button" disabled>Review on Google</button>
+      </aside>
+    </section>
+  </main>`;
 }
 
 const pathname = window.location.pathname.replace(/\/$/, "") || "/";
