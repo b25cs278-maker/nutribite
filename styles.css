@@ -396,3 +396,10 @@ body{font-size:16px;line-height:1.62;font-weight:500}
   .checkout-submit{margin-top:16px}
 }
 
+.hero.hero-carousel.is-contained-slide{height:clamp(228px,50.38vw,725px);min-height:0}
+.hero-carousel.is-contained-slide .hero-carousel-backgrounds{bottom:44px}
+.hero-carousel.is-contained-slide .hero-carousel-slide img{object-fit:contain;object-position:center;background:#0d4326}
+.hero-carousel.is-contained-slide .hero-carousel-shade{background:transparent}
+.hero-carousel.is-contained-slide .hero-carousel-content{height:calc(100% - 44px);min-height:0;padding:0}
+.hero-carousel.is-contained-slide .hero-carousel-controls{bottom:4px}
+

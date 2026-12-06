@@ -66,6 +66,13 @@ const carouselSlides = [
     description: "Wholesome choices for a brighter everyday.",
     image: "/assets/nutribite-healthy-living-banner.png",
     kind: "brand"
+  },
+  {
+    name: "Monthly Plans Coming Soon",
+    description: "Stay tuned for nutritious meals and convenient monthly plans.",
+    image: "/assets/nutribite-monthly-plans-banner.png",
+    kind: "brand",
+    fit: "contain"
   }
 ];
 
@@ -127,7 +134,7 @@ function productCard(product, compact = false) {
 function homePage() {
   return `<main>
     <section class="hero hero-carousel" data-home-carousel aria-label="Featured Nutri Bite products and brand story">
-      <div class="hero-carousel-backgrounds" aria-hidden="true">${carouselSlides.map((slide, index) => `<div class="hero-carousel-slide${index === 0 ? " is-active" : ""}" data-slide-kind="${slide.kind}"><img src="${slide.image}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="eager"'}/></div>`).join("")}</div>
+      <div class="hero-carousel-backgrounds" aria-hidden="true">${carouselSlides.map((slide, index) => `<div class="hero-carousel-slide${index === 0 ? " is-active" : ""}" data-slide-kind="${slide.kind}" data-slide-fit="${slide.fit || "cover"}"><img src="${slide.image}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="eager"'}/></div>`).join("")}</div>
       <div class="hero-carousel-shade" aria-hidden="true"></div>
       <div class="hero-carousel-content">
         <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> THE NUTRI BITE</p><h1 data-hero-title>${carouselSlides[0].name}</h1><p class="hero-description" data-hero-description>${carouselSlides[0].description}</p><div class="hero-actions"><a class="button button-green" href="/menu">Explore Menu <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> WhatsApp us</a></div></div>
@@ -373,6 +380,7 @@ if (homeCarousel) {
     activeIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === activeIndex));
     homeCarousel.classList.toggle("is-brand-slide", carouselSlides[activeIndex].kind === "brand");
+    homeCarousel.classList.toggle("is-contained-slide", carouselSlides[activeIndex].fit === "contain");
     dots.forEach((dot, dotIndex) => {
       const selected = dotIndex === activeIndex;
       dot.classList.toggle("is-active", selected);
