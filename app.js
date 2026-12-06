@@ -187,7 +187,25 @@ function contactPage() {
 }
 
 function cartPage() {
-  return `<main class="cart-page"><section class="cart-section"><h1>Your Cart</h1><div class="cart-content" data-cart-content aria-live="polite"></div></section></main>`;
+  return `<main class="cart-page"><section class="cart-section"><h1>Your Cart</h1><div class="cart-content" data-cart-content aria-live="polite"></div></section>
+    <dialog class="checkout-dialog" data-checkout-dialog aria-labelledby="checkout-title">
+      <div class="checkout-dialog-header"><div><h2 id="checkout-title">Delivery details</h2><p>No online payment now. Our team will confirm your order personally.</p></div><button class="checkout-close" type="button" data-close-checkout aria-label="Close delivery details">×</button></div>
+      <form class="checkout-form" data-checkout-form>
+        <div class="checkout-form-grid">
+          <label class="checkout-field">Full name<input name="fullName" autocomplete="name" required/></label>
+          <label class="checkout-field">Phone<input name="phone" type="tel" autocomplete="tel" required/></label>
+          <label class="checkout-field checkout-field-wide">Email<input name="email" type="email" autocomplete="email"/></label>
+          <label class="checkout-field checkout-field-wide">Address<input name="address" autocomplete="street-address" required/></label>
+          <label class="checkout-field">City<input name="city" autocomplete="address-level2" required/></label>
+          <label class="checkout-field">State<input name="state" autocomplete="address-level1" value="Telangana" required/></label>
+          <label class="checkout-field">PIN code<input name="pin" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6" title="Enter a 6-digit PIN code" required/></label>
+          <label class="checkout-field">Order note<input name="note"/></label>
+        </div>
+        <p class="checkout-error" data-checkout-error role="alert" hidden></p>
+        <button class="button button-green checkout-submit" type="submit">Save order <span aria-hidden="true">•</span> <span data-checkout-total>₹0</span></button>
+      </form>
+    </dialog>
+  </main>`;
 }
 
 const pathname = window.location.pathname.replace(/\/$/, "") || "/";
@@ -283,6 +301,8 @@ function renderCartContents() {
   const subtotal = lineItems.reduce((total, item) => total + item.price * item.quantity, 0);
   const orderLines = lineItems.map((item) => `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`);
   const orderUrl = waLink(`Hi Nutri Bite! I'd like to place this order:\n${orderLines.join("\n")}\nSubtotal: ${money(subtotal)}`);
+  const checkoutTotal = document.querySelector("[data-checkout-total]");
+  if (checkoutTotal) checkoutTotal.textContent = money(subtotal);
 
   container.innerHTML = `<div class="cart-layout">
     <div class="cart-items-panel" aria-label="Items in your cart">
@@ -297,7 +317,7 @@ function renderCartContents() {
     <aside class="cart-summary" aria-label="Order summary">
       <div class="cart-subtotal"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
       <p class="cart-summary-note">Shipping and taxes are confirmed when we take your order.</p>
-      <a class="button button-green cart-checkout" href="${orderUrl}" target="_blank" rel="noreferrer">Save order &amp; continue</a>
+      <button class="button button-green cart-checkout" type="button" data-cart-action="checkout">Save order &amp; continue</button>
       <a class="cart-whatsapp-link" href="${orderUrl}" target="_blank" rel="noreferrer">Or send cart directly on WhatsApp</a>
       <a class="cart-call" href="tel:+${WHATSAPP_NUMBER}">Call +91 97042 25107</a>
       <button class="cart-clear" type="button" data-cart-action="clear">Clear cart</button>
@@ -434,10 +454,75 @@ if (quantityOutput) {
   });
 }
 
+const checkoutDialog = document.querySelector("[data-checkout-dialog]");
+const checkoutForm = document.querySelector("[data-checkout-form]");
+const checkoutError = document.querySelector("[data-checkout-error]");
+
+document.querySelector("[data-close-checkout]")?.addEventListener("click", () => checkoutDialog.close());
+checkoutDialog?.addEventListener("click", (event) => {
+  if (event.target === checkoutDialog) checkoutDialog.close();
+});
+
+checkoutForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  checkoutError.hidden = true;
+
+  const savedCart = readSavedCart();
+  if (savedCart.error || savedCart.cart.length === 0) {
+    checkoutError.textContent = savedCart.error || "Your cart is empty. Add an item before continuing.";
+    checkoutError.hidden = false;
+    return;
+  }
+
+  const formData = new FormData(checkoutForm);
+  const delivery = {
+    fullName: String(formData.get("fullName")).trim(),
+    phone: String(formData.get("phone")).trim(),
+    email: String(formData.get("email")).trim(),
+    address: String(formData.get("address")).trim(),
+    city: String(formData.get("city")).trim(),
+    state: String(formData.get("state")).trim(),
+    pin: String(formData.get("pin")).trim(),
+    note: String(formData.get("note")).trim()
+  };
+  const orderLines = savedCart.cart.map((item) => {
+    const product = products.find((entry) => entry.slug === item.slug);
+    return `${product.name} × ${item.quantity} — ${money(product.price * item.quantity)}`;
+  });
+  const subtotal = savedCart.cart.reduce((total, item) => {
+    const product = products.find((entry) => entry.slug === item.slug);
+    return total + product.price * item.quantity;
+  }, 0);
+  const customerDetails = [
+    `Name: ${delivery.fullName}`,
+    `Phone: ${delivery.phone}`,
+    delivery.email ? `Email: ${delivery.email}` : "",
+    `Address: ${delivery.address}`,
+    `City: ${delivery.city}`,
+    `State: ${delivery.state}`,
+    `PIN code: ${delivery.pin}`,
+    delivery.note ? `Order note: ${delivery.note}` : ""
+  ].filter(Boolean);
+  const message = `Hi Nutri Bite! I'd like to place this order.\n\nDelivery details:\n${customerDetails.join("\n")}\n\nOrder:\n${orderLines.join("\n")}\nSubtotal: ${money(subtotal)}`;
+  const whatsappWindow = window.open(waLink(message), "_blank");
+  if (!whatsappWindow) {
+    checkoutError.textContent = "Your browser blocked the WhatsApp window. Allow pop-ups and try again, or use the WhatsApp link on the cart.";
+    checkoutError.hidden = false;
+    return;
+  }
+  whatsappWindow.opener = null;
+  checkoutDialog.close();
+  checkoutForm.reset();
+});
+
 document.querySelector("[data-cart-content]")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-cart-action]");
   if (!button) return;
   const action = button.dataset.cartAction;
+  if (action === "checkout") {
+    checkoutDialog.showModal();
+    return;
+  }
   const savedCart = readSavedCart();
   if (savedCart.error) {
     renderCartContents();
