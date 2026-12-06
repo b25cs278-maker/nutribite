@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/menu", "destination": "/" },
+    { "source": "/about", "destination": "/" },
+    { "source": "/contact", "destination": "/" },
+    { "source": "/cart", "destination": "/" },
+    { "source": "/product/:slug*", "destination": "/" }
+  ]
+}
