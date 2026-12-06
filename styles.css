@@ -285,3 +285,23 @@ body{font-size:16px;line-height:1.62;font-weight:500}
   .menu-promo{margin-bottom:22px}
 }
 
+.subscribe-bar{max-width:1440px;min-height:130px;margin:0 auto;padding:18px clamp(14px,1.1vw,20px);display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:32px;background:#004821;color:#fff}
+.subscribe-copy h2{margin:0 0 3px;color:#fff;font-size:23px;font-weight:500;letter-spacing:-.02em}
+.subscribe-copy p{margin:0;color:#d9e7da;font-size:13px}
+.subscribe-actions{min-width:0}
+.subscribe-email-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.subscribe-email-form input{width:100%;min-width:0;height:44px;padding:0 16px;border:1px solid #fff;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.subscribe-email-form input::placeholder{color:#8e918c}
+.subscribe-email-form button{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:11px;background:#ffad22;color:#18361e;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.subscribe-email-form button svg{width:16px;height:16px}
+.subscribe-whatsapp{width:100%;min-height:44px;margin-top:10px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffffff80;border-radius:11px;color:#fff;font-size:12px;font-weight:600;transition:background .2s}
+.subscribe-whatsapp:hover{background:#ffffff14}
+.subscribe-email-form button:focus-visible,.subscribe-whatsapp:focus-visible,.subscribe-email-form input:focus-visible{outline:2px solid #ffd27c;outline-offset:3px}
+@media(max-width:650px){
+  .subscribe-bar{grid-template-columns:1fr;gap:14px;padding:20px 16px}
+  .subscribe-copy h2{font-size:21px}
+  .subscribe-copy p{font-size:12px}
+  .subscribe-email-form{grid-template-columns:1fr}
+  .subscribe-email-form button{width:100%}
+}
+

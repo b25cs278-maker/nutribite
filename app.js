@@ -101,7 +101,13 @@ function header(active) {
 }
 
 function footer() {
-  return `<footer class="site-footer"><div class="footer-main">
+  return `<section class="subscribe-bar" aria-labelledby="subscribe-title">
+    <div class="subscribe-copy"><h2 id="subscribe-title">Subscribe now</h2><p>Get new launches and collection news by email or WhatsApp.</p></div>
+    <div class="subscribe-actions">
+      <form class="subscribe-email-form" data-subscribe-form><input type="email" name="email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required/><button type="submit">${icon("mail")}<span>Subscribe by email</span></button></form>
+      <a class="subscribe-whatsapp" href="${waLink("Hi Nutri Bite! I'd like to subscribe to new launches and collection news on WhatsApp.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Subscribe on WhatsApp</a>
+    </div>
+  </section><footer class="site-footer"><div class="footer-main">
     <div class="footer-brand"><a class="brand brand-light" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a><p>Eat Healthy. Stay Healthy.</p></div>
     <div class="footer-links"><h3>Quick Links</h3><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/contact">Contact</a></div>
     <div class="footer-links"><h3>Our Menu</h3><a href="/menu">Sandwiches</a><a href="/menu">Overnight Oats</a><a href="/menu">Chocolate Specials</a><a href="/menu">High Protein</a></div>
@@ -193,6 +199,15 @@ else if (pathname.startsWith("/product/")) {
 
 document.getElementById("app").innerHTML = `${header(active)}${content}${footer()}`;
 document.body.dataset.page = page;
+
+const subscribeForm = document.querySelector("[data-subscribe-form]");
+subscribeForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const email = subscribeForm.querySelector('[name="email"]').value.trim();
+  const subject = encodeURIComponent("Nutri Bite email updates");
+  const body = encodeURIComponent(`Please add ${email} to the Nutri Bite email updates list.`);
+  window.location.href = `mailto:nutribite121@gmail.com?subject=${subject}&body=${body}`;
+});
 
 const homeCarousel = document.querySelector("[data-home-carousel]");
 if (homeCarousel) {
