@@ -179,6 +179,15 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 .contact-method-social{grid-column:1/-1}
 .contact-social-links{display:flex;gap:7px;margin-left:auto}
 .contact-social-links a{width:29px;height:29px;display:grid;place-items:center;border:1px solid #bed3a5;border-radius:8px;color:var(--green);font-size:12px;text-decoration:none}
+.menu-section{padding-bottom:32px}
+.menu-promo{max-width:1440px;min-height:320px;margin:0 auto;padding:48px clamp(25px,6vw,88px);display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,51,28,.94),rgba(0,51,28,.84) 43%,rgba(0,51,28,.42)),url("/assets/about-food-photo.jpg") 68% 48%/cover no-repeat;color:#fff}
+.menu-promo-content{max-width:720px}
+.menu-promo .menu-promo-eyebrow{margin-bottom:10px;color:#ffad23;font-size:12px;letter-spacing:.08em;text-transform:none}
+.menu-promo h2{max-width:700px;margin:0 0 12px;color:#fff;font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+.menu-promo-content>p:not(.eyebrow){max-width:700px;margin:0 0 22px;color:#f1f3eb;font-size:14px;line-height:1.65}
+.menu-promo-actions{display:flex;gap:12px;flex-wrap:wrap}
+.menu-promo .button-green{background:#ff9e08;color:#173b23}
+.menu-promo .button-outline{border-color:#f8f6e5ad;color:#fff;background:rgba(255,255,255,.08)}
 .review-card{min-height:355px;padding:34px 32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:14px;background:#034821;color:#fff;box-shadow:0 12px 26px rgba(13,59,32,.16)}
 .review-stars{margin:0 0 15px;color:#ff9f00;font-size:22px;letter-spacing:3px}
 .review-card h2{margin:0 0 10px;color:#fff;font-family:var(--serif);font-size:clamp(25px,2.4vw,32px);font-weight:500;line-height:1.15}
@@ -210,6 +219,12 @@ body{font-size:16px;line-height:1.62;font-weight:500}
   .contact-section{grid-template-columns:1fr;gap:18px}
   .contact-method-grid{grid-template-columns:1fr;gap:10px}
   .contact-method-card{min-height:76px;padding:12px}
+  .menu-section{padding-bottom:22px}
+  .menu-promo{min-height:0;padding:38px 19px;background-position:68% center}
+  .menu-promo h2{font-size:clamp(26px,8vw,34px)}
+  .menu-promo-content>p:not(.eyebrow){font-size:13px}
+  .menu-promo-actions{gap:9px}
+  .menu-promo-actions .button{width:100%}
   .review-card{min-height:260px;padding:25px 20px}
   .review-card h2{font-size:26px}
 }
