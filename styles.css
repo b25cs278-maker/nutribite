@@ -402,4 +402,5 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 .hero-carousel.is-contained-slide .hero-carousel-shade{background:transparent}
 .hero-carousel.is-contained-slide .hero-carousel-content{height:calc(100% - 44px);min-height:0;padding:0}
 .hero-carousel.is-contained-slide .hero-carousel-controls{bottom:4px}
+.hero-carousel.is-contained-slide .hero-actions{display:none}
 
