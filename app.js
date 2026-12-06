@@ -59,6 +59,16 @@ const products = [
   }
 ];
 
+const carouselSlides = [
+  ...products.map((product) => ({ ...product, kind: "product" })),
+  {
+    name: "Eat Smart. Live Healthy.",
+    description: "Wholesome choices for a brighter everyday.",
+    image: "/assets/nutribite-healthy-living-banner.png",
+    kind: "brand"
+  }
+];
+
 const waLink = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 const money = (price) => `₹${price}`;
 const icon = (name) => {
@@ -109,15 +119,15 @@ function productCard(product, compact = false) {
 
 function homePage() {
   return `<main>
-    <section class="hero hero-carousel" data-home-carousel aria-label="Featured Nutri Bite products">
-      <div class="hero-carousel-backgrounds" aria-hidden="true">${products.map((product, index) => `<div class="hero-carousel-slide${index === 0 ? " is-active" : ""}"><img src="${product.image}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="eager"'}/></div>`).join("")}</div>
+    <section class="hero hero-carousel" data-home-carousel aria-label="Featured Nutri Bite products and brand story">
+      <div class="hero-carousel-backgrounds" aria-hidden="true">${carouselSlides.map((slide, index) => `<div class="hero-carousel-slide${index === 0 ? " is-active" : ""}" data-slide-kind="${slide.kind}"><img src="${slide.image}" alt="" ${index === 0 ? 'fetchpriority="high"' : 'loading="eager"'}/></div>`).join("")}</div>
       <div class="hero-carousel-shade" aria-hidden="true"></div>
       <div class="hero-carousel-content">
-        <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> THE NUTRI BITE</p><h1 data-hero-title>${products[0].name}</h1><p class="hero-description" data-hero-description>${products[0].description}</p><div class="hero-actions"><a class="button button-green" href="/menu">Explore Menu <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> WhatsApp us</a></div></div>
+        <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> THE NUTRI BITE</p><h1 data-hero-title>${carouselSlides[0].name}</h1><p class="hero-description" data-hero-description>${carouselSlides[0].description}</p><div class="hero-actions"><a class="button button-green" href="/menu">Explore Menu <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> WhatsApp us</a></div></div>
       </div>
       <div class="hero-carousel-controls" role="group" aria-label="Featured product slideshow">
         <button class="hero-carousel-arrow" type="button" data-carousel-prev aria-label="Previous product">‹</button>
-        <div class="hero-carousel-dots">${products.map((product, index) => `<button class="hero-carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-slide-index="${index}" aria-label="Show ${product.name}" aria-current="${index === 0 ? "true" : "false"}"></button>`).join("")}</div>
+        <div class="hero-carousel-dots">${carouselSlides.map((slide, index) => `<button class="hero-carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-slide-index="${index}" aria-label="Show ${slide.name}" aria-current="${index === 0 ? "true" : "false"}"></button>`).join("")}</div>
         <button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Next product">›</button>
         <button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button>
       </div>
@@ -129,7 +139,7 @@ function homePage() {
 
 const categories = [["All", "all"], ["Sandwiches", "sandwiches"], ["Overnight Oats", "overnight"], ["Chocolate Specials", "chocolate"], ["High Protein", "protein"]];
 function menuPage() {
-  return `<main><section class="menu-hero"><div class="menu-hero-copy"><p class="eyebrow">A GOOD MORNING STARTS HERE</p><h1>Our Menu</h1><p>Explore our delicious and nutritious<br class="desktop-only"/> range of healthy food options.</p></div><div class="menu-hero-photo"><img src="/assets/berry-oats-hero.jpg" alt="A fresh bowl of berry oats"/><span class="photo-stamp">Fresh<br/>every day</span></div></section>
+  return `<main><section class="menu-hero menu-hero-banner" aria-label="Our Menu"><img src="/assets/menu-botanical-banner.png" alt="Our Menu — explore our delicious and nutritious range of healthy food options."/></section>
   <section class="section menu-section" id="menu-items"><div class="category-tabs" role="group" aria-label="Filter menu by category">${categories.map(([label, key], index) => `<button class="category-tab ${index === 0 ? "selected" : ""}" data-category="${key}" aria-pressed="${index === 0}">${label}</button>`).join("")}</div><div class="menu-grid">${products.map((product) => `<article class="menu-product" data-category="${product.categoryKey}"><a class="menu-product-photo" href="/product/${product.slug}"><img src="${product.cardImage || product.image}" alt="${product.name}" loading="lazy"/></a><div class="menu-product-info"><p class="eyebrow">${product.category}</p><h2><a href="/product/${product.slug}">${product.name}</a></h2><p>${product.description}</p><div class="menu-product-order"><strong>${money(product.price)}</strong><a class="button button-small button-green" href="${waLink(`Hi Nutri Bite! I'd like to order ${product.name} for ${money(product.price)}.`)}" target="_blank" rel="noreferrer">Order Now <span aria-hidden="true">→</span></a></div></div></article>`).join("")}</div></section>
   <section class="menu-promo"><div class="menu-promo-content"><p class="eyebrow menu-promo-eyebrow">Good choices. Great taste. Better snacking.</p><h2>More than a snack, a little goodness in every bite.</h2><p>At Nutri Bite, we believe great snacking starts with quality. That's why we bring together carefully selected ingredients, delicious flavours and thoughtful preparation to make every bite worth enjoying. Whether it's your everyday snack or a special moment shared with loved ones, choose Nutri Bite for a taste you'll love.</p><div class="menu-promo-actions"><a class="button button-green" href="#menu-items">Shop wholesome bites <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like help choosing wholesome bites.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Chat on WhatsApp</a></div></div></section></main>`;
 }
@@ -210,13 +220,14 @@ if (homeCarousel) {
   const selectSlide = (index, restartTimer = true) => {
     activeIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === activeIndex));
+    homeCarousel.classList.toggle("is-brand-slide", carouselSlides[activeIndex].kind === "brand");
     dots.forEach((dot, dotIndex) => {
       const selected = dotIndex === activeIndex;
       dot.classList.toggle("is-active", selected);
       dot.setAttribute("aria-current", String(selected));
     });
-    title.textContent = products[activeIndex].name;
-    description.textContent = products[activeIndex].description;
+    title.textContent = carouselSlides[activeIndex].name;
+    description.textContent = carouselSlides[activeIndex].description;
     if (restartTimer) start();
   };
 
