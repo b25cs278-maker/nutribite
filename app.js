@@ -115,12 +115,6 @@ function homePage() {
       <div class="hero-carousel-content">
         <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> THE NUTRI BITE</p><h1 data-hero-title>${products[0].name}</h1><p class="hero-description" data-hero-description>${products[0].description}</p><div class="hero-actions"><a class="button button-green" href="/menu">Explore Menu <span aria-hidden="true">→</span></a><a class="button button-outline" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> WhatsApp us</a></div></div>
       </div>
-      <div class="hero-carousel-controls" role="group" aria-label="Featured product slideshow">
-        <button class="hero-carousel-arrow" type="button" data-carousel-prev aria-label="Previous product">‹</button>
-        <div class="hero-carousel-dots">${products.map((product, index) => `<button class="hero-carousel-dot${index === 0 ? " is-active" : ""}" type="button" data-slide-index="${index}" aria-label="Show ${product.name}" aria-current="${index === 0 ? "true" : "false"}"></button>`).join("")}</div>
-        <button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Next product">›</button>
-        <button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button>
-      </div>
     </section>
     <section class="section best-sellers"><div class="section-heading"><div><p class="eyebrow">GOOD FOOD, MADE FOR YOU</p><h2>Our Best Sellers</h2></div><a class="text-link" href="/menu">See the full menu <span aria-hidden="true">→</span></a></div><div class="seller-grid">${products.map((product) => productCard(product, true)).join("")}</div></section>
     <section class="brand-promise" id="why-us"><div class="why-inner"><div class="why-title"><p class="eyebrow eyebrow-light">A LITTLE GOODNESS IN EVERY BITE</p><h2>Why Nutri Bite?</h2><p>Everyday food, made with a little more care.</p></div><div class="why-features"><div class="why-feature"><span class="feature-icon">${icon("quality")}</span><span>Quality<br/>Ingredients</span></div><div class="why-feature"><span class="feature-icon">${icon("heart")}</span><span>Fibre-Rich<br/>Options</span></div><div class="why-feature"><span class="feature-icon">${icon("bolt")}</span><span>Convenient<br/>Meals</span></div><div class="why-feature"><span class="feature-icon">${icon("protein")}</span><span>Protein<br/>Options</span></div></div></div><div class="fuel-banner"><div><p class="eyebrow">GOOD FOOD. GREAT TASTE. BETTER YOU.</p><h2>Fuel Your Day with Nutri Bite!</h2><p>Feel-good favourites, made fresh for your everyday.</p><a class="button button-green button-small" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer">Order Now <span aria-hidden="true">→</span></a></div></div></section>
@@ -188,52 +182,29 @@ document.body.dataset.page = page;
 const homeCarousel = document.querySelector("[data-home-carousel]");
 if (homeCarousel) {
   const slides = [...homeCarousel.querySelectorAll(".hero-carousel-slide")];
-  const dots = [...homeCarousel.querySelectorAll(".hero-carousel-dot")];
   const title = homeCarousel.querySelector("[data-hero-title]");
   const description = homeCarousel.querySelector("[data-hero-description]");
-  const toggle = homeCarousel.querySelector("[data-carousel-toggle]");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let activeIndex = 0;
-  let isPlaying = !reduceMotion;
   let timer;
 
-  const updateToggle = () => {
-    toggle.textContent = isPlaying ? "Ⅱ" : "▶";
-    toggle.setAttribute("aria-label", isPlaying ? "Pause slideshow" : "Play slideshow");
-    toggle.setAttribute("aria-pressed", String(!isPlaying));
-  };
   const start = () => {
     window.clearInterval(timer);
-    if (isPlaying && !document.hidden) {
+    if (!document.hidden) {
       timer = window.setInterval(() => selectSlide(activeIndex + 1, false), 6000);
     }
   };
   const selectSlide = (index, restartTimer = true) => {
     activeIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => slide.classList.toggle("is-active", slideIndex === activeIndex));
-    dots.forEach((dot, dotIndex) => {
-      const selected = dotIndex === activeIndex;
-      dot.classList.toggle("is-active", selected);
-      dot.setAttribute("aria-current", String(selected));
-    });
     title.textContent = products[activeIndex].name;
     description.textContent = products[activeIndex].description;
     if (restartTimer) start();
   };
 
-  homeCarousel.querySelector("[data-carousel-prev]").addEventListener("click", () => selectSlide(activeIndex - 1));
-  homeCarousel.querySelector("[data-carousel-next]").addEventListener("click", () => selectSlide(activeIndex + 1));
-  dots.forEach((dot, index) => dot.addEventListener("click", () => selectSlide(index)));
-  toggle.addEventListener("click", () => {
-    isPlaying = !isPlaying;
-    updateToggle();
-    start();
-  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) window.clearInterval(timer);
     else start();
   });
-  updateToggle();
   start();
 }
 
