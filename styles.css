@@ -183,8 +183,11 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 .review-stars{margin:0 0 15px;color:#ff9f00;font-size:22px;letter-spacing:3px}
 .review-card h2{margin:0 0 10px;color:#fff;font-family:var(--serif);font-size:clamp(25px,2.4vw,32px);font-weight:500;line-height:1.15}
 .review-card-copy{max-width:570px;margin:0 0 22px;color:#e3efdf;font-size:14px;line-height:1.5}
-.review-link-placeholder{width:100%;margin:0 0 19px;padding:15px;border:1px solid #ffffff3d;border-radius:11px;background:#ffffff14;color:#d7e5d7;font-size:13px;line-height:1.45}
-.review-google-button{min-width:180px;min-height:40px;padding:0 18px;border:0;border-radius:10px;background:#d5a609;color:#18331e;font-size:12px;font-weight:700;opacity:.82;cursor:not-allowed}
+.review-form-copy{margin:0 0 16px;color:#e3efdf;font-size:13px;line-height:1.5}
+.review-feedback-button{min-width:180px;min-height:40px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#d5a609;color:#18331e;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.review-feedback-button:hover{background:#e8bc24;transform:translateY(-1px)}
+.review-feedback-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.review-thanks{margin:14px 0 0;color:#dce7d7;font-family:var(--serif);font-size:12px;font-style:italic}
 @media(max-width:900px){.contact-section{grid-template-columns:1fr}.review-card{min-height:280px}}
 @media(max-width:650px){
   .product-detail-actions{gap:7px}

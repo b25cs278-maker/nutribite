@@ -146,10 +146,11 @@ function contactPage() {
       </div>
       <aside class="review-card" aria-labelledby="review-card-title">
         <p class="review-stars" aria-hidden="true">★★★★★</p>
-        <h2 id="review-card-title">Share your experience</h2>
-        <p class="review-card-copy">Your feedback helps families discover thoughtfully made snacks and helps our team keep improving every batch.</p>
-        <p class="review-link-placeholder">Google review link and QR code will appear here once provided.</p>
-        <button class="review-google-button" type="button" disabled>Review on Google</button>
+        <h2 id="review-card-title">Share Your Nutri Bite Experience</h2>
+        <p class="review-card-copy">Your feedback matters to us! Tell us about your Nutri Bite experience and help us make every bite better.</p>
+        <p class="review-form-copy">Click the button below to complete our short customer feedback form.</p>
+        <a class="review-feedback-button" href="mailto:nutribite121@gmail.com?subject=Nutri%20Bite%20Feedback&amp;body=Name%3A%0ARating%20(1-5)%3A%0AWhat%20did%20you%20enjoy%3F%0AWhat%20could%20we%20improve%3F">Submit Your Feedback</a>
+        <p class="review-thanks">Thank you for helping Nutri Bite grow and improve!</p>
       </aside>
     </section>
   </main>`;
