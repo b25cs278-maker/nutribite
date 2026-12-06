@@ -113,9 +113,9 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 
 .product-card.compact{position:relative;display:flex;min-height:330px;background:#103d1e;color:#fff;border:0}
 .product-card.compact .product-image-link{position:absolute;inset:0;aspect-ratio:auto;background:#103d1e}
-.product-card.compact .product-image-link::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,35,20,.02) 10%,rgba(7,35,20,.18) 38%,rgba(7,35,20,.92) 100%)}
+.product-card.compact .product-image-link::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,35,20,0) 38%,rgba(7,35,20,.78) 100%)}
 .product-card.compact .image-arrow{z-index:1}
-.product-card.compact .product-card-body{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;justify-content:flex-end;min-height:330px;padding:20px 17px 16px;background:linear-gradient(180deg,transparent 0%,rgba(7,35,20,.12) 38%,rgba(7,35,20,.42) 100%);color:#fff}
+.product-card.compact .product-card-body{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;justify-content:flex-end;min-height:330px;padding:20px 17px 16px;background:transparent;color:#fff}
 .product-card.compact .product-card-body .eyebrow{color:#e2edbe}
 .product-card.compact h3,.product-card.compact h3 a{color:#fff}
 .product-card.compact h3 a:hover{color:#e2edbe}
