@@ -126,3 +126,55 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 @media(max-width:900px){.product-card.compact,.product-card.compact .product-card-body{min-height:310px}}
 @media(max-width:650px){.product-card.compact,.product-card.compact .product-card-body{min-height:290px}.product-card.compact .product-card-body{padding:15px 11px 12px}.product-card.compact h3{font-size:15px}.product-card.compact .product-card-description{font-size:10px}.product-card.compact .product-card-bottom{gap:4px}.product-card.compact .product-card-bottom .button{padding:0 8px;font-size:9px}}
 
+.product-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 2px}
+.product-detail-actions .button{min-height:43px;padding:0 12px;font-size:12px}
+.product-whatsapp-link{background:#fffdf6}
+.cart-status{min-height:17px;margin:0 0 8px;color:var(--green);font-size:11px;font-weight:600}
+.product-benefits{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.product-benefits li{display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.4;color:#364535}
+.product-benefits li span{color:#5d922d;font-weight:700}
+.detail-info .ingredients{border:1px solid #e1dfce;border-radius:15px;padding:13px 15px;background:#fffdf8}
+.detail-info .ingredients h2{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:17px;margin:0 0 5px}
+.detail-info .ingredients h2 span{color:#6a983e}
+.detail-info .ingredients p{font-size:12px;color:#586554}
+.product-care-note{margin:8px 0 12px;color:#657264;font-family:var(--serif);font-size:11px;font-style:italic}
+.product-perks{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.product-perk-card{position:relative;padding:22px 24px;border-radius:14px;background:#eff6e9}
+.product-perk-card-care{background:#f4ecd8}
+.product-perk-icon{display:block;margin-bottom:5px;color:#5d922d;font-size:20px}
+.product-perk-card h2{font-size:20px;margin:0 0 9px;color:var(--green-dark)}
+.product-perk-card ul{display:grid;grid-template-columns:1fr;gap:5px}
+.product-perk-card li{font-size:12px;font-weight:400;color:#5e6a58}
+.about-banner{min-height:260px;justify-content:flex-start;background:linear-gradient(90deg,rgba(8,39,19,.83),rgba(8,39,19,.57) 53%,rgba(8,39,19,.18)),url("/assets/about-hero-background.jpg") center 58%/cover no-repeat}
+.about-banner>div{position:relative;z-index:1}
+.about-banner .eyebrow{color:#dbe8b6}
+.about-banner h1{color:#fff;font-size:clamp(2.9rem,5vw,4.2rem)}
+.about-banner div>p:last-child{color:#fff;font-size:15px}
+.about-promise{color:#fff;background:linear-gradient(105deg,rgba(9,44,21,.88),rgba(9,44,21,.75)),url("/assets/about-promise-background.jpg") center 52%/cover no-repeat}
+.about-promise-inner{max-width:1320px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.about-promise-copy h2,.about-promise-cta h2{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.4rem)}
+.about-promise-copy>p:not(.eyebrow){max-width:530px;margin:0;color:#e4eddd;font-size:13px}
+.about-promise .value-pills{margin-top:16px}
+.about-promise .value-pills span{color:#f2f5eb;border-color:#aec097}
+.about-promise-cta{padding-left:34px;border-left:1px solid #ffffff53}
+.about-promise-cta .eyebrow{margin-bottom:7px}
+.about-promise-cta .button{margin-top:5px}
+@media(max-width:650px){
+  .product-detail-actions{gap:7px}
+  .product-detail-actions .button{padding:0 7px;font-size:10px}
+  .product-benefits{gap:7px 8px}
+  .product-benefits li{font-size:10px}
+  .product-perks{display:grid;grid-template-columns:1fr;gap:12px}
+  .product-perk-card{padding:18px}
+  .product-perk-card h2{font-size:19px}
+  .about-banner{min-height:230px;padding:24px 19px;background-position:58% center}
+  .about-banner h1{font-size:37px}
+  .about-banner div>p:last-child{font-size:12px}
+  .about-promise{background-position:58% center}
+  .about-promise-inner{padding:29px 19px;grid-template-columns:1fr;gap:23px}
+  .about-promise-copy h2,.about-promise-cta h2{font-size:24px}
+  .about-promise-copy>p:not(.eyebrow){font-size:12px}
+  .about-promise .value-pills{margin-top:12px}
+  .about-promise-cta{padding:0;border:0;border-top:1px solid #ffffff53;padding-top:18px}
+}
+

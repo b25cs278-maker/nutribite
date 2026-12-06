@@ -126,11 +126,14 @@ function menuPage() {
 
 function productPage(product) {
   const orderUrl = waLink(`Hi Nutri Bite! I'd like to order ${product.name} (${money(product.price)}).`);
-  return `<main><div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="/menu">Menu</a><span>›</span><span>${product.name}</span></div><section class="product-detail"><div class="detail-image"><img src="${product.image}" alt="${product.name}"/><span class="detail-image-caption">Made fresh, with care</span></div><div class="detail-info"><p class="eyebrow">NUTRI BITE FAVOURITE</p><h1>${product.name}</h1><p class="detail-price">${money(product.price)}</p><p class="detail-description">${product.description} ${product.note}</p><div class="ingredients"><h2>Ingredients:</h2><p>${product.ingredients}</p></div><div class="nutrition"><h2>Nutritional Info <span>(Approx.)</span></h2><div class="nutrition-values"><div><strong>Calories</strong><b>${product.calories}</b></div><div><strong>Protein</strong><b>${product.protein}</b></div><div><strong>Fibre</strong><b>${product.fibre}</b></div></div></div><div class="detail-order-row"><span>Quantity:</span><div class="quantity-control"><button class="quantity-down" aria-label="Decrease quantity">−</button><output class="quantity-value" aria-live="polite">1</output><button class="quantity-up" aria-label="Increase quantity">+</button></div></div><a class="button button-whatsapp" href="${orderUrl}" data-order-link target="_blank" rel="noreferrer"><span class="whatsapp-mark" aria-hidden="true">◉</span> Order on WhatsApp <span aria-hidden="true">→</span></a></div></section><section class="product-perks"><div><p class="eyebrow">THE FEEL-GOOD CHOICE</p><h2>Why You’ll Love It?</h2><ul>${["High in Protein", "Rich in Fibre", "Keeps You Energized", "Perfect for Any Time"].map((text) => `<li><span class="check-icon">${icon("check")}</span>${text}</li>`).join("")}</ul></div><div class="perk-note"><span aria-hidden="true">✳</span><p>A wholesome little pick-me-up, made with the good stuff.</p></div></section></main>`;
+  const whatsappUrl = orderUrl;
+  const benefits = ["Thoughtfully selected ingredients", "A wholesome option for your everyday", "Satisfying flavour and texture"];
+  const carePoints = ["Prepared with care", "Made fresh for your order", "Packed for convenience"];
+  return `<main><div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="/menu">Menu</a><span>›</span><span>${product.name}</span></div><section class="product-detail"><div class="detail-image"><img src="${product.image}" alt="${product.name}"/><span class="detail-image-caption">Made fresh, with care</span></div><div class="detail-info"><p class="eyebrow">NUTRI BITE FAVOURITE</p><h1>${product.name}</h1><p class="detail-price">${money(product.price)}</p><div class="product-detail-actions"><button class="button button-green product-add-to-cart" type="button" data-add-to-cart>Add to cart</button><a class="button button-outline product-whatsapp-link" href="${whatsappUrl}" data-order-link target="_blank" rel="noreferrer"><span class="whatsapp-mark" aria-hidden="true">◉</span> WhatsApp us</a></div><p class="cart-status" data-cart-status aria-live="polite"></p><p class="detail-description">${product.description} ${product.note}</p><ul class="product-benefits">${benefits.map((text) => `<li><span aria-hidden="true">✓</span>${text}</li>`).join("")}</ul><div class="ingredients"><h2><span aria-hidden="true">❧</span> Ingredients</h2><p>${product.ingredients}</p></div><p class="product-care-note">Made fresh, with care and wholesome ingredients.</p><div class="nutrition"><h2>Nutritional Info <span>(Approx.)</span></h2><div class="nutrition-values"><div><strong>Calories</strong><b>${product.calories}</b></div><div><strong>Protein</strong><b>${product.protein}</b></div><div><strong>Fibre</strong><b>${product.fibre}</b></div></div></div><div class="detail-order-row"><span>Quantity:</span><div class="quantity-control"><button class="quantity-down" aria-label="Decrease quantity">−</button><output class="quantity-value" aria-live="polite">1</output><button class="quantity-up" aria-label="Increase quantity">+</button></div></div><a class="button button-whatsapp" href="${orderUrl}" data-order-link target="_blank" rel="noreferrer"><span class="whatsapp-mark" aria-hidden="true">◉</span> Order on WhatsApp <span aria-hidden="true">→</span></a></div></section><section class="product-perks"><article class="product-perk-card"><span class="product-perk-icon" aria-hidden="true">✧</span><h2>Why you’ll enjoy it</h2><ul>${benefits.map((text) => `<li>${text}</li>`).join("")}</ul></article><article class="product-perk-card product-perk-card-care"><span class="product-perk-icon" aria-hidden="true">♡</span><h2>Made with care</h2><ul>${carePoints.map((text) => `<li>${text}</li>`).join("")}</ul></article></section></main>`;
 }
 
 function aboutPage() {
-  return `<main><section class="page-banner about-banner"><div><p class="eyebrow">GOOD FOOD. GOOD MOOD.</p><h1>About Nutri Bite</h1><p>Simple, wholesome food for brighter everyday living.</p></div><div class="about-botanical" aria-hidden="true"><span>❧</span><span>✳</span><span>❧</span></div></section><section class="about-story section"><div class="ingredient-art"><div class="ingredient-circle"><span class="ingredient-bowl">◒</span><span class="ingredient-fruit fruit-one">●</span><span class="ingredient-fruit fruit-two">●</span><span class="ingredient-leaf">❧</span></div><span class="art-caption">Simple ingredients.<br/>Thoughtfully put together.</span></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good Food.<br/><em>Good Mood.</em></h2><p>Nutri Bite is more than just food — it’s a commitment to healthy living. We create delicious, nutritious meals using natural ingredients, so you can enjoy good food and feel great every day.</p><p>From wholesome oats to satisfying sandwiches, every bite is made to bring a little more goodness into your daily routine.</p><div class="mission-vision"><div><span class="round-check">${icon("check")}</span><h3>Our Mission</h3><p>To make healthy food accessible, delicious and enjoyable for everyone.</p></div><div><span class="round-check">${icon("heart")}</span><h3>Our Vision</h3><p>A healthier, happier and stronger community, one bite at a time.</p></div></div></div></section><section class="about-values" id="why-us"><div class="section values-inner"><div><p class="eyebrow eyebrow-light">OUR FOOD PROMISE</p><h2>Feel good about every bite.</h2></div><p>Fresh flavours, familiar ingredients and balanced options—made for real everyday life.</p><div class="value-pills"><span>Quality ingredients</span><span>Thoughtful portions</span><span>Everyday nourishment</span></div></div></section><section class="fuel-banner"><div><p class="eyebrow">YOUR NEXT GOOD BITE IS WAITING</p><h2>Eat Healthy. Stay Happy.</h2><a class="button button-green button-small" href="/menu">Explore the Menu <span aria-hidden="true">→</span></a></div></section></main>`;
+  return `<main><section class="page-banner about-banner"><div><p class="eyebrow">GOOD FOOD. GOOD MOOD.</p><h1>About Nutri Bite</h1><p>Simple, wholesome food for brighter everyday living.</p></div></section><section class="about-story section"><div class="ingredient-art"><div class="ingredient-circle"><span class="ingredient-bowl">◒</span><span class="ingredient-fruit fruit-one">●</span><span class="ingredient-fruit fruit-two">●</span><span class="ingredient-leaf">❧</span></div><span class="art-caption">Simple ingredients.<br/>Thoughtfully put together.</span></div><div class="story-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good Food.<br/><em>Good Mood.</em></h2><p>Nutri Bite is more than just food — it’s a commitment to healthy living. We create delicious, nutritious meals using natural ingredients, so you can enjoy good food and feel great every day.</p><p>From wholesome oats to satisfying sandwiches, every bite is made to bring a little more goodness into your daily routine.</p><div class="mission-vision"><div><span class="round-check">${icon("check")}</span><h3>Our Mission</h3><p>To make healthy food accessible, delicious and enjoyable for everyone.</p></div><div><span class="round-check">${icon("heart")}</span><h3>Our Vision</h3><p>A healthier, happier and stronger community, one bite at a time.</p></div></div></div></section><section class="about-promise" id="why-us"><div class="about-promise-inner"><div class="about-promise-copy"><p class="eyebrow eyebrow-light">OUR FOOD PROMISE</p><h2>Feel good about every bite.</h2><p>Fresh flavours, familiar ingredients and balanced options—made for real everyday life.</p><div class="value-pills"><span>Quality ingredients</span><span>Thoughtful portions</span><span>Everyday nourishment</span></div></div><div class="about-promise-cta"><p class="eyebrow eyebrow-light">YOUR NEXT GOOD BITE IS WAITING</p><h2>Eat Healthy. Stay Happy.</h2><a class="button button-green button-small" href="/menu">Explore the Menu <span aria-hidden="true">→</span></a></div></div></section></main>`;
 }
 
 function contactPage() {
@@ -180,9 +183,38 @@ if (quantityOutput) {
   const updateQuantity = () => {
     quantityOutput.textContent = String(quantity);
     const product = products.find((item) => pathname.endsWith(item.slug));
-    const link = document.querySelector("[data-order-link]");
-    if (product && link) link.href = waLink(`Hi Nutri Bite! I'd like to order ${quantity} x ${product.name} (${money(product.price)} each).`);
+    if (product) {
+      document.querySelectorAll("[data-order-link]").forEach((link) => {
+        link.href = waLink(`Hi Nutri Bite! I'd like to order ${quantity} x ${product.name} (${money(product.price)} each).`);
+      });
+    }
   };
   document.querySelector(".quantity-down")?.addEventListener("click", () => { quantity = Math.max(1, quantity - 1); updateQuantity(); });
   document.querySelector(".quantity-up")?.addEventListener("click", () => { quantity = Math.min(99, quantity + 1); updateQuantity(); });
+  document.querySelector("[data-add-to-cart]")?.addEventListener("click", () => {
+    const product = products.find((item) => pathname.endsWith(item.slug));
+    const status = document.querySelector("[data-cart-status]");
+    if (!product || !status) return;
+
+    let cart;
+    try {
+      cart = JSON.parse(localStorage.getItem("nutribite-cart") || "[]");
+    } catch (error) {
+      if (error instanceof SyntaxError) {
+        status.textContent = "Your saved cart could not be read. Please refresh and try again.";
+        return;
+      }
+      throw error;
+    }
+    if (!Array.isArray(cart)) {
+      status.textContent = "Your saved cart is unavailable. Please refresh and try again.";
+      return;
+    }
+
+    const item = cart.find((entry) => entry && entry.slug === product.slug);
+    if (item) item.quantity = (Number(item.quantity) || 0) + quantity;
+    else cart.push({ slug: product.slug, name: product.name, price: product.price, quantity });
+    localStorage.setItem("nutribite-cart", JSON.stringify(cart));
+    status.textContent = `${quantity} × ${product.name} added to your cart.`;
+  });
 }
