@@ -145,12 +145,12 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 .product-perk-card h2{font-size:20px;margin:0 0 9px;color:var(--green-dark)}
 .product-perk-card ul{display:grid;grid-template-columns:1fr;gap:5px}
 .product-perk-card li{font-size:12px;font-weight:400;color:#5e6a58}
-.about-banner{min-height:260px;justify-content:flex-start;background:linear-gradient(90deg,rgba(8,39,19,.83),rgba(8,39,19,.57) 53%,rgba(8,39,19,.18)),url("/assets/about-hero-background.jpg") center 58%/cover no-repeat}
+.about-banner{min-height:260px;justify-content:flex-start;background:linear-gradient(90deg,rgba(8,39,19,.68),rgba(8,39,19,.4) 53%,rgba(8,39,19,.12)),url("/assets/about-hero-background.jpg") center 58%/cover no-repeat}
 .about-banner>div{position:relative;z-index:1}
 .about-banner .eyebrow{color:#dbe8b6}
 .about-banner h1{color:#fff;font-size:clamp(2.9rem,5vw,4.2rem)}
 .about-banner div>p:last-child{color:#fff;font-size:15px}
-.about-promise{color:#fff;background:linear-gradient(105deg,rgba(9,44,21,.88),rgba(9,44,21,.75)),url("/assets/about-promise-background.jpg") center 52%/cover no-repeat;border-bottom:28px solid var(--cream)}
+.about-promise{color:#fff;background:linear-gradient(105deg,rgba(9,44,21,.72),rgba(9,44,21,.58)),url("/assets/about-promise-background.jpg") center 52%/cover no-repeat;border-bottom:28px solid var(--cream)}
 .about-promise-inner{max-width:1320px;margin:0 auto;padding:40px 32px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .about-promise-copy h2,.about-promise-cta h2{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.4rem)}
 .about-promise-copy>p:not(.eyebrow){max-width:530px;margin:0;color:#e4eddd;font-size:13px}
@@ -159,6 +159,10 @@ body{font-size:16px;line-height:1.62;font-weight:500}
 .about-promise-cta{padding-left:34px;border-left:1px solid #ffffff53}
 .about-promise-cta .eyebrow{margin-bottom:7px}
 .about-promise-cta .button{margin-top:5px}
+.ingredient-art{background:#e8e7d5;box-shadow:0 12px 30px rgba(32,54,23,.12)}
+.ingredient-art::after{content:"";position:absolute;z-index:0;inset:48% 0 0;background:linear-gradient(180deg,transparent,rgba(20,35,17,.22));pointer-events:none}
+.about-food-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+.art-caption{z-index:1}
 @media(max-width:650px){
   .product-detail-actions{gap:7px}
   .product-detail-actions .button{padding:0 7px;font-size:10px}
