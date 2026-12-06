@@ -101,18 +101,18 @@ function header(active) {
 }
 
 function footer() {
-  return `<section class="subscribe-bar" aria-labelledby="subscribe-title">
+  return `<footer class="site-footer"><div class="footer-main">
+    <div class="footer-brand"><a class="brand brand-light" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a><p>Eat Healthy. Stay Healthy.</p></div>
+    <div class="footer-links"><h3>Quick Links</h3><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+    <div class="footer-links"><h3>Our Menu</h3><a href="/menu">Sandwiches</a><a href="/menu">Overnight Oats</a><a href="/menu">Chocolate Specials</a><a href="/menu">High Protein</a></div>
+    <div class="footer-contact"><h3>Contact Us</h3><a href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="social-links" aria-label="Social media"><a class="instagram-profile" href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram @_nutri_bite_121" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span><span class="instagram-handle">@_nutri_bite_121</span></a><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></div></div>
+  </div><div class="footer-bottom"><span>© 2025 Nutri Bite. All rights reserved.</span><span>Good Food. Good Mood.</span></div></footer><section class="subscribe-bar" aria-labelledby="subscribe-title">
     <div class="subscribe-copy"><h2 id="subscribe-title">Subscribe now</h2><p>Get new launches and collection news by email or WhatsApp.</p></div>
     <div class="subscribe-actions">
       <form class="subscribe-email-form" data-subscribe-form><input type="email" name="email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required/><button type="submit">${icon("mail")}<span>Subscribe by email</span></button></form>
       <a class="subscribe-whatsapp" href="${waLink("Hi Nutri Bite! I'd like to subscribe to new launches and collection news on WhatsApp.")}" target="_blank" rel="noreferrer"><span aria-hidden="true">◉</span> Subscribe on WhatsApp</a>
     </div>
-  </section><footer class="site-footer"><div class="footer-main">
-    <div class="footer-brand"><a class="brand brand-light" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a><p>Eat Healthy. Stay Healthy.</p></div>
-    <div class="footer-links"><h3>Quick Links</h3><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/contact">Contact</a></div>
-    <div class="footer-links"><h3>Our Menu</h3><a href="/menu">Sandwiches</a><a href="/menu">Overnight Oats</a><a href="/menu">Chocolate Specials</a><a href="/menu">High Protein</a></div>
-    <div class="footer-contact"><h3>Contact Us</h3><a href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="social-links" aria-label="Social media"><a class="instagram-profile" href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram @_nutri_bite_121" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span><span class="instagram-handle">@_nutri_bite_121</span></a><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></div></div>
-  </div><div class="footer-bottom"><span>© 2025 Nutri Bite. All rights reserved.</span><span>Good Food. Good Mood.</span></div></footer>`;
+  </section>`;
 }
 
 function productCard(product, compact = false) {
