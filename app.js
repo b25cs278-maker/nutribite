@@ -104,7 +104,7 @@ function header(active) {
     ["Contact", "/contact", "contact"]
   ];
   return `<header class="site-header"><div class="header-inner">
-    <a class="brand" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a>
+    <a class="brand" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/><span class="brand-copy"><span class="brand-name">Nutri Bite</span><span class="brand-tagline">&ldquo;Eat Healthy. Stay Healthy.&rdquo;</span></span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="main-nav" aria-label="Main navigation">${nav.map(([label, href, key]) => `<a class="${active === key ? "active" : ""}" href="${href}">${label}</a>`).join("")}</nav>
     <a class="header-cart${active === "cart" ? " active" : ""}" href="/cart" aria-label="My Cart"><span class="header-cart-icon">${icon("cart")}</span><span>My Cart</span><span class="header-cart-count" data-cart-count hidden>0</span></a>
