@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Home"},{"path":"/menu","title":"Menu"},{"path":"/product/:slug","title":"Product details"},{"path":"/about","title":"About Nutri Bite"},{"path":"/contact","title":"Contact Nutri Bite"}]}
+{"routes":[{"path":"/","title":"Home"},{"path":"/menu","title":"Menu"},{"path":"/product/:slug","title":"Product details"},{"path":"/about","title":"About Nutri Bite"},{"path":"/contact","title":"Contact Nutri Bite"},{"path":"/cart","title":"Your Cart"}]}

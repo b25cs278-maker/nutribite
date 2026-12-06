@@ -29,7 +29,7 @@ const server = createServer(async (request, response) => {
     }
     return;
   }
-  if (pathname === "/" || pathname.startsWith("/product/") || ["/menu", "/about", "/contact"].includes(pathname)) {
+  if (pathname === "/" || pathname.startsWith("/product/") || ["/menu", "/about", "/contact", "/cart"].includes(pathname)) {
     try {
       const html = await readFile(resolve(root, "index.html"));
       response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });

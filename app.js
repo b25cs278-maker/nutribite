@@ -73,6 +73,7 @@ const waLink = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 const money = (price) => `₹${price}`;
 const icon = (name) => {
   const paths = {
+    cart: `<path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>`,
     quality: `<path d="M12 3 4.5 6v5.2c0 4.8 3.2 8.8 7.5 10.8 4.3-2 7.5-6 7.5-10.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>`,
     heart: `<path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.5Z"/>`,
     bolt: `<path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>`,
@@ -96,6 +97,7 @@ function header(active) {
     <a class="brand" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="main-nav" aria-label="Main navigation">${nav.map(([label, href, key]) => `<a class="${active === key ? "active" : ""}" href="${href}">${label}</a>`).join("")}</nav>
+    <a class="header-cart${active === "cart" ? " active" : ""}" href="/cart" aria-label="My Cart"><span class="header-cart-icon">${icon("cart")}</span><span>My Cart</span><span class="header-cart-count" data-cart-count hidden>0</span></a>
     <a class="button button-dark header-order" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer">Order Now</a>
   </div></header>`;
 }
@@ -184,6 +186,10 @@ function contactPage() {
   </main>`;
 }
 
+function cartPage() {
+  return `<main class="cart-page"><section class="cart-section"><h1>Your Cart</h1><div class="cart-content" data-cart-content aria-live="polite"></div></section></main>`;
+}
+
 const pathname = window.location.pathname.replace(/\/$/, "") || "/";
 let page = "home";
 let content = homePage();
@@ -191,6 +197,7 @@ let active = "home";
 if (pathname === "/menu") { page = "menu"; active = "menu"; content = menuPage(); }
 else if (pathname === "/about") { page = "about"; active = "about"; content = aboutPage(); }
 else if (pathname === "/contact") { page = "contact"; active = "contact"; content = contactPage(); }
+else if (pathname === "/cart") { page = "cart"; active = "cart"; content = cartPage(); }
 else if (pathname.startsWith("/product/")) {
   const product = products.find((item) => item.slug === pathname.split("/").pop());
   if (product) { page = "product"; content = productPage(product); }
@@ -199,6 +206,117 @@ else if (pathname.startsWith("/product/")) {
 
 document.getElementById("app").innerHTML = `${header(active)}${content}${footer()}`;
 document.body.dataset.page = page;
+
+const cartStorageKey = "nutribite-cart";
+function readSavedCart() {
+  let savedCart;
+  try {
+    savedCart = localStorage.getItem(cartStorageKey);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "SecurityError") {
+      return { cart: null, error: "Your browser is blocking saved cart access. Enable site storage and try again." };
+    }
+    throw error;
+  }
+  if (!savedCart) return { cart: [], error: "" };
+
+  let cart;
+  try {
+    cart = JSON.parse(savedCart);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return { cart: null, error: "Your saved cart could not be read. Clear your browser's saved cart data and try again." };
+    }
+    throw error;
+  }
+
+  const isValidCart = Array.isArray(cart) && cart.every((item) =>
+    item &&
+    typeof item.slug === "string" &&
+    products.some((product) => product.slug === item.slug) &&
+    Number.isSafeInteger(item.quantity) &&
+    item.quantity > 0
+  );
+  if (!isValidCart) return { cart: null, error: "Your saved cart is unavailable because its contents are invalid." };
+  return { cart, error: "" };
+}
+
+function saveCart(cart) {
+  localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+  window.dispatchEvent(new Event("nutribite-cart-updated"));
+}
+
+function updateCartBadge() {
+  const count = document.querySelector("[data-cart-count]");
+  const link = document.querySelector(".header-cart");
+  if (!count || !link) return;
+  const result = readSavedCart();
+  if (result.error) {
+    count.textContent = "!";
+    count.hidden = false;
+    link.setAttribute("aria-label", "My Cart. Saved cart unavailable.");
+    return;
+  }
+  const quantity = result.cart.reduce((total, item) => total + item.quantity, 0);
+  count.textContent = String(quantity);
+  count.hidden = quantity === 0;
+  link.setAttribute("aria-label", `My Cart, ${quantity} ${quantity === 1 ? "item" : "items"}`);
+}
+
+function renderCartContents() {
+  const container = document.querySelector("[data-cart-content]");
+  if (!container) return;
+  const result = readSavedCart();
+  if (result.error) {
+    container.innerHTML = `<p class="cart-error" role="alert">${result.error}</p>`;
+    return;
+  }
+  if (result.cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><p>Your cart is empty.</p><a class="button button-green" href="/menu">Explore the menu <span aria-hidden="true">→</span></a></div>`;
+    return;
+  }
+
+  const lineItems = result.cart.map((item) => {
+    const product = products.find((entry) => entry.slug === item.slug);
+    return { ...product, quantity: item.quantity };
+  });
+  const subtotal = lineItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  const orderLines = lineItems.map((item) => `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`);
+  const orderUrl = waLink(`Hi Nutri Bite! I'd like to place this order:\n${orderLines.join("\n")}\nSubtotal: ${money(subtotal)}`);
+
+  container.innerHTML = `<div class="cart-layout">
+    <div class="cart-items-panel" aria-label="Items in your cart">
+      ${lineItems.map((item) => `<article class="cart-item">
+        <img class="cart-item-image" src="${item.image}" alt="${item.name}"/>
+        <div class="cart-item-details"><h2>${item.name}</h2><p>${item.category}</p></div>
+        <div class="quantity-control cart-quantity"><button type="button" data-cart-action="decrease" data-cart-slug="${item.slug}" aria-label="Decrease ${item.name} quantity">−</button><output aria-live="polite">${item.quantity}</output><button type="button" data-cart-action="increase" data-cart-slug="${item.slug}" aria-label="Increase ${item.name} quantity">+</button></div>
+        <strong class="cart-item-total">${money(item.price * item.quantity)}</strong>
+        <button class="cart-remove" type="button" data-cart-action="remove" data-cart-slug="${item.slug}" aria-label="Remove ${item.name} from cart">×</button>
+      </article>`).join("")}
+    </div>
+    <aside class="cart-summary" aria-label="Order summary">
+      <div class="cart-subtotal"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
+      <p class="cart-summary-note">Shipping and taxes are confirmed when we take your order.</p>
+      <a class="button button-green cart-checkout" href="${orderUrl}" target="_blank" rel="noreferrer">Save order &amp; continue</a>
+      <a class="cart-whatsapp-link" href="${orderUrl}" target="_blank" rel="noreferrer">Or send cart directly on WhatsApp</a>
+      <a class="cart-call" href="tel:+${WHATSAPP_NUMBER}">Call +91 97042 25107</a>
+      <button class="cart-clear" type="button" data-cart-action="clear">Clear cart</button>
+    </aside>
+  </div>`;
+}
+
+updateCartBadge();
+renderCartContents();
+window.addEventListener("nutribite-cart-updated", () => {
+  updateCartBadge();
+  renderCartContents();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === cartStorageKey) {
+    updateCartBadge();
+    renderCartContents();
+  }
+});
 
 const subscribeForm = document.querySelector("[data-subscribe-form]");
 subscribeForm?.addEventListener("submit", (event) => {
@@ -301,25 +419,41 @@ if (quantityOutput) {
     const status = document.querySelector("[data-cart-status]");
     if (!product || !status) return;
 
-    let cart;
-    try {
-      cart = JSON.parse(localStorage.getItem("nutribite-cart") || "[]");
-    } catch (error) {
-      if (error instanceof SyntaxError) {
-        status.textContent = "Your saved cart could not be read. Please refresh and try again.";
-        return;
-      }
-      throw error;
-    }
-    if (!Array.isArray(cart)) {
-      status.textContent = "Your saved cart is unavailable. Please refresh and try again.";
+    const savedCart = readSavedCart();
+    if (savedCart.error) {
+      status.textContent = savedCart.error;
       return;
     }
 
-    const item = cart.find((entry) => entry && entry.slug === product.slug);
-    if (item) item.quantity = (Number(item.quantity) || 0) + quantity;
+    const cart = savedCart.cart;
+    const item = cart.find((entry) => entry.slug === product.slug);
+    if (item) item.quantity = Math.min(99, (Number(item.quantity) || 0) + quantity);
     else cart.push({ slug: product.slug, name: product.name, price: product.price, quantity });
-    localStorage.setItem("nutribite-cart", JSON.stringify(cart));
+    saveCart(cart);
     status.textContent = `${quantity} × ${product.name} added to your cart.`;
   });
 }
+
+document.querySelector("[data-cart-content]")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+  const action = button.dataset.cartAction;
+  const savedCart = readSavedCart();
+  if (savedCart.error) {
+    renderCartContents();
+    return;
+  }
+
+  if (action === "clear") {
+    saveCart([]);
+    return;
+  }
+
+  const itemIndex = savedCart.cart.findIndex((item) => item.slug === button.dataset.cartSlug);
+  if (itemIndex < 0) return;
+  if (action === "remove") savedCart.cart.splice(itemIndex, 1);
+  else if (action === "increase") savedCart.cart[itemIndex].quantity = Math.min(99, savedCart.cart[itemIndex].quantity + 1);
+  else if (action === "decrease") savedCart.cart[itemIndex].quantity = Math.max(1, savedCart.cart[itemIndex].quantity - 1);
+  else return;
+  saveCart(savedCart.cart);
+});
