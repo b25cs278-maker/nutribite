@@ -178,3 +178,8 @@ body{font-size:16px;line-height:1.62;font-weight:500}
   .about-promise-cta{padding:0;border:0;border-top:1px solid #ffffff53;padding-top:18px}
 }
 
+.site-footer{position:relative;isolation:isolate}
+.site-footer::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:50%;width:54px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(16,61,30,.94) 27%,#103d1e 50%,rgba(16,61,30,.94) 73%,transparent);pointer-events:none}
+.site-footer>*{position:relative;z-index:1}
+@media(max-width:650px){.site-footer::before{width:34px}}
+
