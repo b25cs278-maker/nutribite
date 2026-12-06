@@ -77,6 +77,9 @@ const carouselSlides = [
 ];
 
 const waLink = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Warangal, Telangana")}`;
+const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent("Nutri Bite Warangal")}`;
+const linkedinSearchUrl = `https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent("Nutri Bite")}`;
 const money = (price) => `₹${price}`;
 const icon = (name) => {
   const paths = {
@@ -114,7 +117,7 @@ function footer() {
     <div class="footer-brand"><a class="brand brand-light" href="/" aria-label="Nutri Bite home"><img class="brand-logo-image" src="/assets/nutri-bite-logo.png" alt=""/></a><p>Eat Healthy. Stay Healthy.</p></div>
     <div class="footer-links"><h3>Quick Links</h3><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/contact">Contact</a></div>
     <div class="footer-links"><h3>Our Menu</h3><a href="/menu">Sandwiches</a><a href="/menu">Overnight Oats</a><a href="/menu">Chocolate Specials</a><a href="/menu">High Protein</a></div>
-    <div class="footer-contact"><h3>Contact Us</h3><a href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="social-links" aria-label="Social media"><a class="instagram-profile" href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram @_nutri_bite_121" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span><span class="instagram-handle">@_nutri_bite_121</span></a><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></div></div>
+    <div class="footer-contact"><h3>Contact Us</h3><a href="tel:+919704225107">${icon("phone")}<span>+91 97042 25107</span></a><a href="mailto:nutribite121@gmail.com">${icon("mail")}<span>nutribite121@gmail.com</span></a><div class="social-links" aria-label="Social media"><a class="instagram-profile" href="https://www.instagram.com/_nutri_bite_121/" aria-label="Instagram @_nutri_bite_121" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span><span class="instagram-handle">@_nutri_bite_121</span></a><a href="${youtubeSearchUrl}" aria-label="Search YouTube for Nutri Bite Warangal" target="_blank" rel="noreferrer">▶</a><a href="${linkedinSearchUrl}" aria-label="Search LinkedIn for Nutri Bite" target="_blank" rel="noreferrer">in</a></div></div>
   </div><div class="footer-bottom"><span>© 2025 Nutri Bite. All rights reserved.</span><span>Good Food. Good Mood.</span></div></footer><section class="subscribe-bar" aria-labelledby="subscribe-title">
     <div class="subscribe-copy"><h2 id="subscribe-title">Subscribe now</h2><p>Get new launches and collection news by email or WhatsApp.</p></div>
     <div class="subscribe-actions">
@@ -178,8 +181,8 @@ function contactPage() {
         <a class="contact-method-card" href="tel:+919704225107"><span class="contact-method-icon">${icon("phone")}</span><span class="contact-method-copy"><strong>Call now</strong><span>+91 97042 25107</span></span></a>
         <a class="contact-method-card" href="${waLink("Hi Nutri Bite! I'd like to place an order.")}" target="_blank" rel="noreferrer"><span class="contact-method-icon">◉</span><span class="contact-method-copy"><strong>WhatsApp</strong><span>Chat with our team</span></span></a>
         <a class="contact-method-card" href="mailto:nutribite121@gmail.com"><span class="contact-method-icon">${icon("mail")}</span><span class="contact-method-copy"><strong>Email</strong><span>nutribite121@gmail.com</span></span></a>
-        <div class="contact-method-card"><span class="contact-method-icon">${icon("pin")}</span><span class="contact-method-copy"><strong>Location</strong><span>Warangal, Telangana</span></span></div>
-        <div class="contact-method-card contact-method-social"><span class="contact-method-icon">◎</span><span class="contact-method-copy"><strong><a href="https://www.instagram.com/_nutri_bite_121/" target="_blank" rel="noreferrer">Instagram</a></strong><span>Follow @_nutri_bite_121</span></span><span class="contact-social-links"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">▶</a><a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">in</a></span></div>
+        <a class="contact-method-card" href="${mapsSearchUrl}" target="_blank" rel="noreferrer"><span class="contact-method-icon">${icon("pin")}</span><span class="contact-method-copy"><strong>Location</strong><span>Warangal, Telangana</span></span></a>
+        <div class="contact-method-card contact-method-social"><span class="contact-method-icon">◎</span><span class="contact-method-copy"><strong><a href="https://www.instagram.com/_nutri_bite_121/" target="_blank" rel="noreferrer">Instagram</a></strong><span>Follow @_nutri_bite_121</span></span><span class="contact-social-links"><a href="${youtubeSearchUrl}" aria-label="Search YouTube for Nutri Bite Warangal" target="_blank" rel="noreferrer">▶</a><a href="${linkedinSearchUrl}" aria-label="Search LinkedIn for Nutri Bite" target="_blank" rel="noreferrer">in</a></span></div>
       </div>
       <aside class="review-card" aria-labelledby="review-card-title">
         <p class="review-stars" aria-hidden="true">★★★★★</p>
